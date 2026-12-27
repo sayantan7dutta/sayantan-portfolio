@@ -16,7 +16,7 @@ import { Image } from 'astro:assets';
 import { projects, log, contact } from '../../lib/variants';
 
 import miigenieImg from '../../assets/work/miigenie/conversation.png';
-import kinvaultImg from '../../assets/work/kinvault/dashboard.jpg';
+import veltoImg from '../../assets/work/velto/home.png';
 import hazopImg from '../../assets/work/hazop/analytics-dashboard.jpg';
 import ericssonImg from '../../assets/work/api-lifecycle/dashboard.png';
 import ambleImg from '../../assets/work/amble/family.jpg';
@@ -27,7 +27,7 @@ import ambleImg from '../../assets/work/amble/family.jpg';
  */
 const pages: Record<string, { img?: any; figure?: string; kind: 'phone' | 'board' | 'grid' | 'flow'; alt: string }> = {
   miigenie:           { img: miigenieImg, kind: 'phone', alt: 'miiGenie conversation screen' },
-  kinvault:           { img: kinvaultImg, kind: 'phone', alt: 'KinVault dashboard' },
+  velto:              { img: veltoImg, kind: 'phone', alt: 'Velto home screen' },
   hazop:              { img: hazopImg,    kind: 'grid',  alt: 'HAZOP Edge analytics dashboard' },
   'api-lifecycle':    { img: ericssonImg, kind: 'grid',  alt: 'Ericsson API Console dashboard' },
   'sherwin-williams': { figure: '30–40%', kind: 'flow',  alt: 'Less rework across a team of more than twenty' },

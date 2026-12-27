@@ -39,11 +39,26 @@ import apDashboard from '../../assets/work/api-lifecycle/dashboard.png';
 import apDetails from '../../assets/work/api-lifecycle/design-details.png';
 import apCollab from '../../assets/work/api-lifecycle/collaborator.png';
 import kvVault from '../../assets/work/kinvault/vault.jpg';
-import kvTransfer from '../../assets/work/kinvault/smart-transfer.jpg';
-import kvReview from '../../assets/work/kinvault/review.jpg';
-import kvStatus from '../../assets/work/kinvault/transfer-status.jpg';
-import kvBillPay from '../../assets/work/kinvault/bill-pay.jpg';
-import kvDashboard from '../../assets/work/kinvault/dashboard.jpg';
+import veCover from '../../assets/work/velto/cover.png';
+import veHome from '../../assets/work/velto/home.png';
+import veDone from '../../assets/work/velto/done.png';
+import veMumHome from '../../assets/work/velto/mum-home.png';
+import veMumAsks from '../../assets/work/velto/mum-asks.png';
+import veMumControls from '../../assets/work/velto/mum-controls.png';
+import veMumPaid from '../../assets/work/velto/mum-paid.png';
+import veCheck from '../../assets/work/velto/check-and-pay.png';
+import veOnItsWay from '../../assets/work/velto/on-its-way.png';
+import veVault from '../../assets/work/velto/vault.png';
+import veWait from '../../assets/work/velto/send-or-wait.png';
+import veAskStop from '../../assets/work/velto/ask-mum-stop.png';
+import veAskQuestion from '../../assets/work/velto/ask-mum-question.png';
+import veAskNo from '../../assets/work/velto/ask-mum-no.png';
+import veOwes from '../../assets/work/velto/who-owes-whom.png';
+import veRemind from '../../assets/work/velto/remind.png';
+import veRupees from '../../assets/work/velto/pay-in-rupees.png';
+import veBillBack from '../../assets/work/velto/bill-came-back.png';
+import veOffline from '../../assets/work/velto/offline.png';
+import veLogo from '../../assets/work/velto/logo.svg';
 import amFamily from '../../assets/work/amble/family.jpg';
 import amRoutines from '../../assets/work/amble/routines.jpg';
 import amFuture from '../../assets/work/amble/future.jpg';
@@ -60,7 +75,7 @@ import amLdf from '../../assets/work/amble/ldf.png';
 /* The carousel's thumbnails are the home page's, deliberately: a visitor who
    saw a project on the home grid should meet the same picture here. */
 import thMiigenie from '../../assets/work/miigenie/card-trio.png';
-import thKinvault from '../../assets/work/kinvault/card-trio.png';
+import thVelto from '../../assets/work/velto/card-trio.png';
 import thHazop from '../../assets/work/hazop/analytics-dashboard.jpg';
 import thEricsson from '../../assets/work/api-lifecycle/hero.png';
 import thAmble from '../../assets/work/amble/hero.jpg';
@@ -79,14 +94,20 @@ const shots: Record<string, Record<string, any>> = {
   },
   hazop: { wide: hzScenario, scenes: [hzRisk, hzSites, hzAnalytics], web: [soHero, soProducts, soKnowledge] },
   'api-lifecycle': { wide: apDashboard, pair: [apDetails, apCollab] },
-  kinvault: {
-    wide: kvVault, wide2: kvTransfer, trio: [kvReview, kvStatus, kvBillPay],
-    /* The prototype journey, in the order it is walked. The main site shows
-       these four as a flow; the condensed version described it in a sentence
-       and showed three unrelated screens. */
-    flow: [kvDashboard, kvTransfer, kvReview, kvStatus],
+  velto: {
+    logo: veLogo,
+    wide: veCover,
+    /* The first version's sliders beside what replaced them. */
+    change: [kvVault, veVault, veWait],
+    /* One bill, in the order it happens, across both phones. */
+    flow: [veMumAsks, veCheck, veOnItsWay, veMumPaid],
+    pair: [veMumHome, veMumControls],
+    ask: [veAskStop, veAskQuestion, veAskNo],
+    trip: [veOwes, veRemind, veRupees],
+    wrong: [veBillBack, veOffline],
   },
   amble: {
+    logo: amLogo,
     wide: amFamily, wide2: amRoutines,
     scenes: [amFuture, amBedroom, amLaundry, amAirFilter],
     posters: [amPoster1, amPoster2],
@@ -126,16 +147,13 @@ const heroArt: Record<string, HeroArt> = {
       'The carer view, showing how the day went',
     ],
   },
-  kinvault: {
+  velto: {
     device: 'phones',
-    /* review 2.27, vault 2.58, dashboard 2.43 tall-to-wide. Picked to stand
-       at roughly the same height: bill-pay is 3.18 and left the third phone
-       a hundred pixels above the first. */
-    imgs: [kvReview, kvVault, kvDashboard],
+    imgs: [veHome, veDone, veMumHome],
     alts: [
-      'The KinVault transfer review screen',
-      'The KinVault vault, holding a family\u2019s documents',
-      'The KinVault dashboard',
+      'Arjun\u2019s home screen in London, with the electricity bill his mum asked for',
+      'The moment the bill is paid: two threads tied in a knot, and a thank you from Mum',
+      'Mum\u2019s home screen in Jaipur, asking what she needs money for',
     ],
   },
   hazop: {
@@ -167,6 +185,10 @@ const project = projects.find((p) => p.slug === slug)!;
 const img = shots[slug] ?? {};
 const art = heroArt[slug];
 
+/** Section shots drawn as a row of phones, and those drawn as landscape tiles. */
+const phoneRows = ['trio', 'pair', 'solo', 'flow', 'change', 'ask', 'trip', 'wrong'];
+const landRows = ['web', 'scenes', 'posters'];
+
 /** One picture per case for the carousel. Sherwin has no UI to show, so it
     keeps the stats panel it is given on the home page. */
 const thumbs: Record<string, { img?: any; alt?: string; fit?: boolean }> = {
@@ -176,7 +198,7 @@ const thumbs: Record<string, { img?: any; alt?: string; fit?: boolean }> = {
      ground matches the artwork's own #0d0d0d, so the letterboxing does not
      show as a band. */
   miigenie: { img: thMiigenie, alt: 'Three miiGenie screens: onboarding, the home screen, and the carer view', fit: true },
-  kinvault: { img: thKinvault, alt: 'Three KinVault screens: transfer review, a shared vault, and the dashboard', fit: true },
+  velto: { img: thVelto, alt: 'Three Velto screens: Arjun\u2019s home screen, a paid bill, and his mum\u2019s home screen', fit: true },
   hazop: { img: thHazop, alt: 'The HAZOP Edge analytics dashboard' },
   'api-lifecycle': { img: thEricsson, alt: 'The Ericsson API Console' },
   amble: { img: thAmble, alt: 'Amble, a plant system growing through a 2065 home' },
@@ -388,8 +410,8 @@ const midColsFor = (n: number) => (n % 2 === 1 && n <= 5 ? 1 : 2);
         <div class="brand" data-reveal>
           {sec.brand.logo && (
             <figure class="brand-mark">
-              <div class="brand-plate">
-                <Image src={amLogo} alt="The Amble wordmark, lowercase, with a flower growing from the a and a leaf from the e" widths={[320, 640]} sizes="260px" loading="lazy" />
+              <div class={`brand-plate bp-${slug}`}>
+                <Image src={img.logo} alt={sec.brand.logoAlt ?? ''} widths={[320, 640]} sizes="260px" loading="lazy" />
               </div>
               {sec.brand.logoCaption && <figcaption>{sec.brand.logoCaption}</figcaption>}
             </figure>
@@ -439,14 +461,14 @@ const midColsFor = (n: number) => (n % 2 === 1 && n <= 5 ? 1 : 2);
 
       {/* One, two or three phones, each with its own caption. The caption is
           the accessible description, so the image steps out of the way. */}
-      {['trio', 'pair', 'solo', 'flow', 'web', 'scenes', 'posters'].includes(sec.shot ?? '') && img[sec.shot!] && (
+      {[...phoneRows, ...landRows].includes(sec.shot ?? '') && img[sec.shot!] && (
         <div
           class={`trio ${
-            ['web', 'scenes', 'posters'].includes(sec.shot!)
+            landRows.includes(sec.shot!)
               ? 'landrow row-' + sec.shot
               : img[sec.shot!][0].width > img[sec.shot!][0].height
                 ? 'landrow row-wide-pair'
-                : ''
+                : slug === 'velto' ? 'row-390' : ''
           }`}
           data-reveal
           style={`--n:${img[sec.shot!].length}`}
@@ -454,7 +476,7 @@ const midColsFor = (n: number) => (n % 2 === 1 && n <= 5 ? 1 : 2);
           {img[sec.shot!].map((t: any, i: number) => (
             <figure style={`--d:${i * 80}ms`}>
               <div class="plate" style={`--ar:${t.width} / ${t.height}`}>
-                <Image src={t} alt={sec.alts?.[i] ?? `A screen from ${project.short}`} widths={['trio', 'pair', 'solo', 'flow'].includes(sec.shot!) ? [320, 640] : [420, 840]} sizes={sec.shot === 'web' ? '330px' : sec.shot === 'posters' ? '500px' : '260px'} loading="lazy" />
+                <Image src={t} alt={sec.alts?.[i] ?? `A screen from ${project.short}`} widths={phoneRows.includes(sec.shot!) ? [320, 640] : [420, 840]} sizes={sec.shot === 'web' ? '330px' : sec.shot === 'posters' ? '500px' : '260px'} loading="lazy" />
               </div>
               {sec.caps?.[i] && <figcaption>{sec.caps[i]}</figcaption>}
             </figure>
@@ -895,6 +917,9 @@ const midColsFor = (n: number) => (n % 2 === 1 && n <= 5 ? 1 : 2);
   .plate { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #fff; box-shadow: 0 24px 46px -32px rgba(0,0,0,.5); transition: box-shadow var(--slow) var(--ease), transform var(--slow) var(--ease); }
   .plate img { width: 100%; display: block; aspect-ratio: 788 / 1778; object-fit: cover; object-position: top center; }
   .plate:hover { transform: translateY(-5px); box-shadow: 0 34px 56px -30px rgba(0,0,0,.55); }
+  /* Velto's screens are 390x844. The default window is a little narrower and
+     would shave the text at both edges. */
+  .row-390 .plate img { aspect-ratio: 390 / 844; }
   .dim { filter: saturate(.45) brightness(.9); }
   /* Two equal columns, each a padded card with the phone floated in the
      middle of it at a little over half the width. The air around the screen
@@ -1153,6 +1178,7 @@ const midColsFor = (n: number) => (n % 2 === 1 && n <= 5 ? 1 : 2);
     display: grid; place-items: center; padding: clamp(1.8rem, 5vw, 3rem);
     background: #654937; border-radius: 8px;
   }
+  .brand-plate.bp-velto { background: #16133a; }
   .brand-plate img { width: 100%; max-width: 230px; height: auto; display: block; }
   .brand-pal ul { display: flex; flex-wrap: wrap; gap: clamp(.7rem, 2vw, 1.1rem); }
   .brand-pal li { display: grid; gap: .35rem; min-width: 5.4rem; }

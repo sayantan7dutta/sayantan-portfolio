@@ -5,6 +5,9 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://sayantandutta.com',
+  /* The old name may already be in someone's inbox. vercel.json redirects it on
+     the server; this covers any host that only serves the built files. */
+  redirects: { '/work/kinvault': '/work/velto' },
   integrations: [
     sitemap({
       /**
