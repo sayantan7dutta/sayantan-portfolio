@@ -119,20 +119,20 @@ export const projects: VariantProject[] = [
   },
   {
     tag: 'FIN-201',
-    slug: 'kinvault',
-    title: 'KinVault Heritage, the Digital Vault-Atelier',
-    short: 'KinVault Heritage, a digital vault-atelier',
+    slug: 'velto',
+    title: 'Designing a Family Money App for Both Ends of a Payment',
+    short: 'Velto, a family money app',
     org: 'Self-initiated',
     role: 'Product Design',
-    sector: 'Concept · Premium Fintech',
+    sector: 'Concept · Fintech',
     kind: 'B2C Mobile App',
     field: 'Fintech',
-    period: '2025',
+    period: '2025 to 2026',
     status: 'CONCEPT',
     summary:
-      'A self-initiated concept for a premium cross-border finance app that bridges heritage banking and modern remittance, with shared family vaults, AI-timed transfers, and direct bill payment.',
-    note: 'Nobody briefed this one. Remittance apps treat money as a transaction, and for a lot of families sending it home it is closer to inheritance. I wanted to see what the other version looked like.',
-    href: '/work/kinvault',
+      'Velto, a self-initiated concept for families who live in different countries. Pay bills back home, save together and split costs. Both people have the app, and a payment is only done when the bill is paid.',
+    note: 'Nobody briefed this one. The first version, KinVault, gave all the control to the person with the money. So I designed the second phone too, and most of the idea changed.',
+    href: '/work/velto',
   },
 ];
 

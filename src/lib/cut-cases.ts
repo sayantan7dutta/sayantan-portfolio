@@ -68,6 +68,8 @@ export interface CaseSection {
   blockLead?: string;
   brand?: {
     logo?: boolean;
+    /** What the wordmark looks like, for anyone who cannot see it. */
+    logoAlt?: string;
     logoCaption?: string;
     swatches?: { hex: string; name: string }[];
     swatchCaption?: string;
@@ -78,7 +80,7 @@ export interface CaseSection {
   /** Alt for a `wide` shot. Same reasoning as `alts`: the caption labels the
       screen, it does not describe what is on it. */
   alt?: string;
-  /** One caption per phone, for the `trio`, `pair` and `solo` shots. */
+  /** One caption per phone, for every row of phones (see `phoneRows` in the page). */
   caps?: string[];
   /**
    * One alt per phone. Separate from `caps` on purpose: a caption here makes
@@ -934,149 +936,229 @@ export const cutCases: CutCase[] = [
   },
 
   {
-    slug: 'kinvault',
-    lead: 'A self-initiated concept for a premium cross-border finance app. Nobody briefed it. Remittance apps treat sending money home as a transaction, and for a lot of families it is closer to inheritance.',
+    slug: 'velto',
+    lead: 'A self-initiated concept for families who live in different countries. Most money apps talk to one person. Velto is designed for two: the one who pays, and the one at the other end.',
     glance: [
       { k: 'Client', v: 'Self-initiated' },
       { k: 'Role', v: 'Product Design' },
-      { k: 'Field', v: 'Concept · Premium fintech' },
-      { k: 'Period', v: '2025' },
-      { k: 'Status', v: 'Concept' },
+      { k: 'Field', v: 'Concept · Fintech' },
+      { k: 'Period', v: '2025 to 2026' },
+      { k: 'Status', v: 'Concept, not a live product' },
     ],
     scope: [
-      'Concept, product strategy and full visual system',
-      'Shared family vaults on a person-to-person rail',
-      'AI-timed transfers and direct bill payment',
-      'A measurement plan, with no invented results',
+      'Product idea, name, logo and full visual system',
+      '50 screens across both phones, plus eight in dark mode',
+      'Joining, paying, saving, splitting costs, and what happens when things go wrong',
+      'Sample people and sample numbers. Not linked to any company called Velto',
     ],
     sections: [
       {
         kicker: 'The problem',
-        heading: 'Remittances are transactional. Families aren’t.',
+        heading: 'Sending the money is not the end of the job',
         body: [
-          'A self-initiated concept project, not a client engagement. I built it to explore product thinking in premium consumer fintech, a domain distinct from my enterprise work.',
-          'Cross-border remittances are a high-frequency, high-trust activity for millions of diaspora families, yet most transfer apps treat them as simple one-way transactions. There is no shared context, no family visibility, and no way to save towards a shared goal.',
-          'The result: anxiety at the point of transfer, uncertainty at the receiving end, and no mechanism for building the kind of shared financial trust families actually operate on. And there is a positioning gap. The apps that move money fast feel disposable. The institutions that feel permanent enough to trust with family money, the heritage banks, are slow, opaque and built for individuals rather than families.',
+          'Arjun lives in London. His mum, Sunita, lives in Jaipur. When her electricity bill is due, he sends money and his app shows a green tick. But the bill is not paid yet. She still has to get the money, pay the company and tell him it is done.',
+          'So the family fills the gap with messages. Did it arrive? Was it enough? Did you pay it? The app did its part, and both people are still waiting.',
+          'I spoke to six people who regularly send money abroad, for the first version of this project in 2025. They worried about sending at a bad rate, and they were frustrated that the person at the other end could not see what was happening without asking.',
         ],
+        pull: 'A payment has two ends. Most apps design for one.',
       },
       {
-        kicker: 'The concept',
-        heading: 'A Digital Vault-Atelier: vault-grade trust, made for families',
+        kicker: 'The idea',
+        heading: 'There for each other. With money, too.',
         body: [
-          'KinVault Heritage reframes the transfer as a relationship. Its north star is the Digital Vault-Atelier: the security and permanence of a private vault, delivered with the bespoke, considered craft of a studio. Families connect through Kin-Link, a trusted pairing between sender and recipient.',
-          'Three capabilities sit on top: AI-driven rate triggers that take the anxiety out of timing, direct bill payment so a sender can settle a utility without the money being redirected, and real-time status both ends can watch.',
+          'In Velto, both people have the app, and a payment is only called done when the job is done. The bill has to be marked as paid, not just the money sent.',
+          'Paying Indian bills from the UK is not new. Aspora already does it, and Splitwise, Monzo and Revolut already split costs. What I wanted to explore is the part between the two people: who asks, who can see what, and when both of them can stop thinking about it.',
         ],
+        shot: 'wide',
+        alt: 'The Velto cover: the tagline “There for each other. With money, too.” between two phones. On the left, Arjun’s home screen in London. On the right, his mum’s home screen in Jaipur. A teal thread and an orange thread twist together behind them.',
+        caption: 'The same moment on both phones: 08:40 in London, 14:10 in Jaipur',
         block: {
           kind: 'cards',
           items: [
-            { t: 'Shared vaults', b: 'Progress indicators, contributor visibility and activity history. Both sides of the relationship see the same vault state, which removes the need for a message to confirm anything.' },
-            { t: 'AI rate triggers', b: 'Rate alerts in plain language. Not “GBP/INR hit 106.50” but “the best rate in the last 14 days, good time to send”. Simple, user-controlled, and explained rather than announced.' },
-            { t: 'Direct bill payment', b: 'Pay a utility provider directly, not just a bank account. The sender sees confirmation that the electricity bill was cleared, not just that money was sent.' },
-            { t: 'Real-time status', b: 'Tracking with an estimated arrival, a fee breakdown shown at the decision point rather than buried in confirmation, and a rate lock so the figure quoted is the figure that lands.' },
+            { t: 'Done means paid', b: 'The last step stays open until the bill is marked as paid. Then both phones say so.' },
+            { t: 'Mum is a customer too', b: 'She has her own side of the app. She asks for what she needs, and picks what her son can see.' },
+            { t: 'Ask Mum', b: 'If a request looks wrong, the real Mum gets one question on her own phone. Nothing moves until she answers.' },
+            { t: 'Shared costs', b: 'Split a trip or a hospital bill across two countries and two currencies, with the full sum behind every amount.' },
           ],
         },
-        pull: 'Closer than a vault. Connected like kin.',
-        shot: 'wide',
-        caption: 'Shared vault: funds allocated to named family goals',
-        alt: 'Mom’s Vault: a £450 balance split across healthcare, groceries and utility bills, each on its own slider, with a note that allocating to pockets lets shared bills be prioritised automatically.',
       },
       {
-        kicker: 'Design process',
-        heading: 'Research-led, prototype-validated',
+        kicker: 'The first version',
+        heading: 'What I got wrong, and changed',
         body: [
-          'Four stages, each one narrowing the brief rather than decorating it.',
+          'This project began in 2025 as KinVault Heritage, a private vault for family money. It looked calm and expensive, but when I went back to it, the design was still built around the sender.',
+          'The clearest example was a set of sliders that let a son decide how much his mum could spend on food. It was meant as care. It looks like control.',
+          'One finding carried over. Three of the first six people tried the old prototype, and its automatic rate alert felt too clever, because it did not explain itself. The new screen shows the last 14 trading days, says the rate can also go down, and picks nothing until he does.',
         ],
-        block: {
-          kind: 'steps',
-          items: [
-            { t: 'Informal interviews with six diaspora users', b: 'People who regularly send money internationally. Common themes: anxiety about exchange rates and feeling caught at a bad one, frustration that recipients cannot see transfer status without asking, and a wish to save towards shared goals like house repairs or school fees rather than sending ad-hoc amounts.' },
-            { t: 'Competitive audit: Wise, Remitly, WorldRemit', b: 'All three treat a transfer as a transactional event with no persistent relationship layer. Rate alerts exist in Wise, but they are basic threshold notifications with no context, no control and no explanation of why the rate matters for this particular transfer. None offer shared savings or direct bill payment as a category.' },
-            { t: 'Concept framing', b: 'Three design targets from the research, rate anxiety, opacity anxiety and misdirection anxiety, each paired to a feature that neutralises it. A fourth, positioning insight shaped the brand: families want a money tool that feels permanent and considered, not disposable.' },
-            { t: 'High-fidelity prototype and self-testing', b: 'An interactive Figma prototype covering vault creation, smart transfer with a rate trigger, and bill payment, validated with three of the original interview participants. The key finding: the AI rate trigger felt too smart without enough explanation of how it decided to fire.' },
-          ],
-        },
-      },
-      {
-        kicker: 'The rule',
-        heading: 'Every feature had to neutralise a specific anxiety',
-        body: [
-          'The concept resolved to one rule. Every feature had to neutralise a specific anxiety in the transfer relationship, not just add functionality.',
+        shot: 'change',
+        caps: [
+          'Before: sliders to set what Mum can spend',
+          'After: the family shares the jobs, and Mum can change them',
+          'After: send now or wait, with the reasons shown. Here, Arjun has picked wait',
+        ],
+        alts: [
+          'The first version, called Mom’s Vault: a £450 balance split with sliders between healthcare, groceries and utility bills.',
+          'The new vault, called Mum’s home: ₹54,000 saved of ₹90,000 for a roof repair, ₹32,000 from you and ₹22,000 from Priya. Below it, medicine and groceries, each with who pays next. A line says you, Priya and Mum can all see this, and Mum can change it.',
+          'Send now or wait: a chart of the rate over the last 14 trading days, with two choices. Send now for £302.78, or wait for ₹120 to the pound and save £2.78, with Friday 8 January as the latest date. Wait is picked.',
         ],
         block: {
           kind: 'journey',
-          cols: ['The anxiety', 'In the user’s words', 'Neutralised by'],
+          cols: ['Part of the app', 'First version', 'Velto'],
           rows: [
-            ['01 Timing', '“Am I sending at a bad rate right now?”', 'AI rate triggers. Plain-language alerts, like “best rate in 14 days”, shown with the rate chart, so the user decides rather than the algorithm.'],
-            ['02 Opacity', '“Did it arrive? Was it enough?”', 'Shared vaults. Both sides see the same balance, contributors and live transfer status, so no message is needed to confirm an arrival.'],
-            ['03 Misdirection', '“Will the money reach the actual bill?”', 'Direct bill payment. Pay the utility directly, so the sender sees the bill cleared rather than just that money was sent.'],
+            ['When it is done', 'A big green tick while the money was still moving.', 'No tick until the bill is marked as paid.'],
+            ['Cost', '“Zero fee”, with nothing about what is added to the rate.', 'Still no fee. What is added to the rate has its own line too: £0.00.'],
+            ['Getting around', 'Three different menu bars and two similar fonts.', 'One menu for each person, one font, one shared set of colours and sizes.'],
           ],
         },
-        shot: 'trio',
-        caps: [
-          'Review and rate lock: the fee breakdown shown at the decision point, not buried in confirmation',
-          'Transfer status: every step visible at both ends of the transfer',
-          'Bill Pay Abroad: pay a utility directly, not a bank account',
+      },
+      {
+        kicker: 'The main journey',
+        heading: 'One electricity bill, from asking to paid',
+        body: [
+          'Mum says what she needs. No bank details and no phone call. The money can go straight to the company or to her own account, and she decides which.',
+          'Arjun sees her words, the bill and every cost on its own line. A “free” payment can still hide a cost in the exchange rate, so the rate is never tucked away.',
+          'After he pays, both of them follow the same steps. Two threads, one for each person, twist together along the way. They only tie into a knot when the bill is paid.',
         ],
+        shot: 'flow',
+        caps: ['Mum asks', 'Arjun checks and pays', 'Both follow it', 'Mum sees it is paid'],
         alts: [
-          'The review screen: sending £500 to Mom at 106.50 rupees to the pound, zero fee, and ₹53,250 shown as what the recipient gets, above a confirm and send button.',
-          'The transfer status screen: initiated, arriving in about two hours, with three steps showing funds secured, conversion in progress and deposit pending, plus a reference and a share receipt button.',
-          'The pay a bill abroad screen: categories for electricity, mobile, healthcare and tuition, popular providers, and ₹12,500 shown as £116.82 with no fee and instant arrival.',
+          'Mum’s phone: her electricity bill of ₹6,480, a choice between paying the company directly or sending to her bank account, and a short message for Arjun.',
+          'Arjun’s phone: you pay £54.50. Listed below are the bill, the rate of ₹118.90 to the pound, £0.00 added to the rate, £0.00 fee and £0.00 charged at the other end.',
+          'Arjun’s phone: the electricity company has the money and is checking it. The last step, bill marked as paid, is still open, with the words “Only then do we call it done”.',
+          'Mum’s phone: the electricity bill is paid. The money went straight to the company, and she does not need to do anything.',
         ],
       },
       {
-        /* The prototype journey. The main site walks these four screens in
-           order under one sentence of framing; the condensed version kept
-           the sentence and dropped the walk. */
-        kicker: 'The prototype',
-        heading: 'The core send-money journey, end to end',
+        kicker: 'The other end',
+        heading: 'Mum is a customer, not a payee',
         body: [
-          'The high-fidelity prototype covers the journey that matters: from the family dashboard through to a transfer both ends can watch.',
-          'The design principle underneath every screen is the same. Each feature reduces a specific anxiety in the transfer relationship, whether uncertainty, opacity or mistiming, rather than adding functionality for its own sake.',
+          'In many money apps, the person receiving is a name and an account number. Here she has her own home screen, and it starts with a question: what do you need money for?',
+          'She also controls what her son sees. She can share when a bill is paid and hide the name of the shop. Her bank balance is never shown to him, and that cannot be switched on.',
+          'Her screens use larger text. English comes first, and she can change the language when she joins or later in settings.',
         ],
-        shot: 'flow',
-        caps: ['Family dashboard', 'Smart transfer', 'Review and rate lock', 'Transfer status'],
+        shot: 'pair',
+        caps: [
+          'Mum’s home: it starts with what she needs',
+          'Her choices, with a preview of what Arjun will see',
+        ],
         alts: [
-          'The KinVault family dashboard, showing shared vaults and recent activity.',
-          'The smart transfer screen, allocating funds across categories.',
-          'The review screen, showing the exchange rate locked before sending.',
-          'The transfer status screen, tracking the money end to end.',
+          'Mum’s home screen: medicine is on its way, then “What do you need money for?” with buttons for electricity, medicine, groceries and house repair.',
+          'What can Arjun see: switches for when a bill is paid, how much it cost and the name of the shop. Her bank balance is locked as something Arjun can never see. A preview shows the result.',
+        ],
+      },
+      {
+        kicker: 'Safety',
+        heading: 'Ask Mum: stopping the fake “Hi Mum” message',
+        body: [
+          'Some scams work by pretending to be family. Someone writes as Mum, says it is urgent, and asks for money to a new account.',
+          'Because Velto already knows the real Mum’s phone, it can ask her. She gets one plain question. “No” comes first, there is no countdown, and no money moves until she answers.',
+          'The hard part is how often to show it. If it appears for normal requests, people will stop reading it. It is meant for the odd ones only: a new account, or a phone we do not know.',
+        ],
+        shot: 'ask',
+        caps: [
+          'Arjun gets a request that did not come from Mum’s phone',
+          'The real Mum gets one question',
+          'She says no, and the money has not moved',
+        ],
+        alts: [
+          'Arjun’s phone: “Ask Mum before you pay this”. Someone using Mum’s name wants ₹40,000 sent to a new bank account from an unknown phone. The main button is Ask Mum on her phone.',
+          'Mum’s phone: “Did you ask Arjun for ₹40,000?” with the account and time. A note says there is no hurry. The buttons are “No, I did not ask” and “Yes, I asked”.',
+          'Arjun’s phone: “It was not Mum. Your money has not moved.” The balance is unchanged, the account is blocked, and he can report the scam or call Mum.',
+        ],
+      },
+      {
+        kicker: 'Shared costs',
+        heading: 'One trip, two countries, one fair split',
+        body: [
+          'Three cousins go to Goa. Arjun and Kabir pay in pounds, and Neha pays in rupees. The group counts in rupees, and each amount shows its value in pounds too.',
+          'Asking for money back is awkward, so there are two ready messages to pick from, and a limit of one reminder every three days.',
+          'Splitting a bill is common. Neha’s part is what is different here. She is in India, and Arjun pays his mum’s bills in India. So her share can go towards Mum’s next bill, and no money has to cross a border.',
+        ],
+        shot: 'trip',
+        caps: [
+          'Who owes whom, in rupees and pounds',
+          'A reminder that does not feel like chasing',
+          'Neha pays towards Mum’s next bill, in rupees',
+        ],
+        alts: [
+          'The Goa trip: Arjun is owed ₹9,000, about £75.69. Kabir owes ₹6,000 and Neha owes ₹3,000. Below are the biggest cost, a ₹18,000 hotel, and a button to remind Kabir.',
+          'Remind Kabir: a choice of two messages, one with no rush and one with a date. A note says you can send one reminder every three days.',
+          'Neha’s phone: her share is ₹3,000. She can put it towards Arjun’s mum’s next bill, so the money stays in India, or send it to London.',
+        ],
+      },
+      {
+        kicker: 'When things go wrong',
+        heading: 'First say where the money is',
+        body: [
+          'When a payment fails, people have one question: where is my money? Every problem screen answers that first, and only then offers a next step.',
+        ],
+        shot: 'wrong',
+        caps: [
+          'The bill came back: the money is safe, with two ways forward',
+          'No internet: nothing was paid, and nothing typed is lost',
+        ],
+        alts: [
+          'The electricity company sent the money back because the customer number changed. All ₹6,480 is safe. Arjun can try again with the new number or take the £54.50 back.',
+          '“You are offline. Nothing was paid.” The £54.50 payment is kept ready, and a note says the rate will be checked again and the app never pays by itself.',
         ],
       },
       {
         kicker: 'The system',
-        heading: 'A visual system built to feel permanent',
+        heading: 'Every payment has two people, so the brand has two colours',
         body: [
-          'The creative direction, “The Financial Atelier”, pairs a deep heritage navy with a pearl surface and an emerald accent for growth. Manrope keeps the type quietly geometric and modern. Generous whitespace and vault-grade security cues make a fast app feel like a considered one.',
+          'I looked at the colours UK money apps use now. Monzo, Starling and Wise each pair one very dark colour with one bright one. Velto uses dark blue with two bright colours: teal for the person paying and orange for the person at the other end.',
+          'The logo uses the same idea. It is one flowing line in two threads, and the teal one runs on to become the bar of the t.',
+          'Colour, type, spacing and components come from one shared set, in light and dark. I checked colour contrast and button sizes in the design. I have not yet tested it with a screen reader or with very large text.',
         ],
-        shot: 'wide2',
-        caption: 'Smart transfer, with the rate decision left to the sender',
-        alt: 'Smart Transfer: a rule to send £500 when the pound to rupee rate reaches 106.50, today’s rate shown at 105.12, and a breakdown with no fee, no markup and ₹53,250 guaranteed to arrive.',
+        brand: {
+          logo: true,
+          logoAlt: 'The Velto logo: the word velto in small, joined-up letters, drawn as one line. The first three letters are teal and the last two are orange.',
+          logoCaption: 'Two threads, one word',
+          swatches: [
+            { hex: '#16133A', name: 'Dark blue' },
+            { hex: '#6FD6C0', name: 'Teal, on dark' },
+            { hex: '#00806B', name: 'Teal, on light' },
+            { hex: '#FF9D6B', name: 'Orange, on dark' },
+            { hex: '#BD4D17', name: 'Orange, on light' },
+          ],
+          swatchCaption: 'Teal is the person paying. Orange is the person at the other end. Yellow is kept for “be careful”.',
+        },
       },
       {
-        kicker: 'What I would measure',
-        heading: 'The bet each feature makes, and the test for it',
+        kicker: 'What is still a guess',
+        heading: 'Nobody has tested this version yet',
         body: [
-          'This is a concept, so there are no live results to report, and I am not going to put invented percentages on a product nobody has used. What I can be specific about is the bet each feature makes and the metric I would test it against.',
+          'The talks and the small test in 2025 were about the first version. They do not prove this one. These are the questions I would test first, with real families.',
         ],
         block: {
           kind: 'journey',
-          cols: ['Measure', 'The bet', 'The test'],
+          cols: ['The guess', 'Why it could be wrong', 'How I would test it'],
           rows: [
-            ['Send-flow completion', 'Plain-language rate triggers remove the anxiety that makes people abandon a transfer.', 'Completion rate, before against after.'],
-            ['“Where is my transfer?” contacts', 'Shared visibility removes the need to ask.', 'Inbound status queries per hundred transfers.'],
-            ['30-day repeat transfers', 'The relationship layer brings people back.', 'Repeat rate against a transactional baseline.'],
+            ['Parents will use their own app', 'Many may prefer WhatsApp or a phone call.', 'Can a parent join and answer one question without help?'],
+            ['The app can tell when a bill is paid', 'India’s shared bill system takes payments from abroad, but the answer may come back late.', 'Measure how long it takes for “paid” to arrive.'],
+            ['People will read the rate line', 'A big “no fee” may be all they notice.', 'Ask people what the payment cost them, before they pay.'],
+            ['Ask Mum stops fake requests', 'Shown too often, it becomes one more thing to tap away.', 'Mix real and fake requests, and count the wrong answers.'],
+            ['Cousins will settle this way', 'Counting money inside a family can feel rude.', 'Try the reminder messages with real cousins first.'],
           ],
         },
-        pull: 'The value of this project is the reasoning, not the numbers.',
+        pull: 'The biggest risk is not the payment. It is getting Mum to join.',
       },
     ],
     reflection: {
       heading: 'What this project taught me',
       body: [
-        'Working on a consumer product after several years of enterprise work exposed how differently the two approach trust. In enterprise UX, trust comes from predictability and compliance signals: users trust a system that behaves consistently inside a known framework. In consumer fintech it is emotional, a question of whether the product feels like it is on your side.',
-        'The hardest design problem was not the feature set. It was tone. Writing copy that felt warm and human while communicating exchange rates and fee structures accurately took several passes. The first version read like a banking app. The third read like a WhatsApp message. The one that shipped sits between them, warm enough to feel like family, exact enough to feel like a vault.',
-        'The AI rate trigger was the most interesting of them. The first prototype simply fired when a threshold was hit, which felt arbitrary and slightly creepy. The fix was transparency: showing the 14-day chart alongside the notification, so the user sees the context rather than being told what to do.',
-        'It confirmed something I suspected from enterprise work. The most important UX often sits in the moments just before and just after the primary action, the anxiety before a transfer and the uncertainty after. Most apps design the middle and neglect the edges.',
+        {
+          h: 'Look again at whose side the design is on',
+          p: 'The first version was polished, and it still gave all the control to the person with the money. Adding features would not have fixed that. Designing the second phone did.',
+        },
+        {
+          h: 'Trust means something different here',
+          p: 'In enterprise work, trust comes from a system behaving the same way every time. In a family money app it is also about feelings: whether the app seems to be on your side, and whether it tells you the truth when something has gone wrong.',
+        },
+        {
+          h: 'The edges matter most',
+          p: 'The moments just before and just after a payment carry the worry. Most of the work here went into those: the ask, the check, the wait, and the point where both people can stop thinking about it.',
+        },
       ],
     },
   },
@@ -1278,6 +1360,7 @@ export const cutCases: CutCase[] = [
         heading: 'A brand that feels alive, not engineered',
         brand: {
           logo: true,
+          logoAlt: 'The Amble wordmark, lowercase, with a flower growing from the a and a leaf from the e',
           logoCaption:
             'A Playfair Display wordmark, lowercase for approachability. A flower grows from the “a” and a leaf sprouts from the “e”, marking Amble as both biological and intelligent.',
           swatches: [

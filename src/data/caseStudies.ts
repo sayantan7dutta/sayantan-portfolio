@@ -11,7 +11,7 @@ import type { ImageMetadata } from 'astro';
 import hazopThumb from '../assets/work/hazop/analytics-dashboard.jpg';
 import ambleThumb from '../assets/work/amble/hero.jpg';
 import ericssonThumb from '../assets/work/api-lifecycle/hero.png';
-import kinvaultThumb from '../assets/work/kinvault/dashboard.jpg';
+import veltoThumb from '../assets/work/velto/home.png';
 
 export interface CaseStudy {
   slug: string;
@@ -32,12 +32,12 @@ export const caseStudies: CaseStudy[] = [
     context: 'AI Companion · iOS & Android · Current',
   },
   {
-    slug: 'kinvault',
-    title: 'KinVault Heritage, the Digital Vault-Atelier',
-    shortTitle: 'KinVault Heritage, a Digital Vault-Atelier',
-    context: 'Concept · Premium Fintech · 2025',
+    slug: 'velto',
+    title: 'Designing a Family Money App for Both Ends of a Payment',
+    shortTitle: 'Velto, a Family Money App',
+    context: 'Concept · Fintech · 2025 to 2026',
     speculative: true,
-    thumb: kinvaultThumb,
+    thumb: veltoThumb,
   },
   {
     slug: 'hazop',

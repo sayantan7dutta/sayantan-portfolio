@@ -7,6 +7,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/work/kinvault",
+      "destination": "/work/velto",
+      "permanent": true
+    },
+    {
       "source": "/work/soter-software",
       "destination": "/work/hazop",
       "permanent": true
