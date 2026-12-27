@@ -136,6 +136,32 @@ export const projects: VariantProject[] = [
   },
 ];
 
+/**
+ * Days Ahead sits outside `projects` on purpose. The archived presentations
+ * under /v/* each key their own artwork and copy to the six projects above,
+ * so a seventh there would render as a blank plate on every one of them.
+ */
+const daysAhead: VariantProject = {
+  tag: 'FIN-202',
+  slug: 'days-ahead',
+  title: 'Designing a Savings App That Counts in Days, Not Pounds',
+  short: 'Days Ahead',
+  org: 'Self-initiated',
+  role: 'Product Design',
+  sector: 'Concept · Fintech',
+  kind: 'B2C Mobile App',
+  field: 'Fintech',
+  period: '2026',
+  status: 'CONCEPT',
+  summary:
+    'A self-initiated concept for people whose pay changes from week to week. It shows how long you could live if your pay stopped, then helps you make it longer, one paid-for day at a time.',
+  note: 'Counting in days is not new. Runway, a budgeting app, already does it. What I worked on is how the days get filled, and what happens when you need them. Nobody has tested it yet.',
+  href: '/work/days-ahead',
+};
+
+/** Everything the live site lists: the home page, the case pages, the carousel. */
+export const siteProjects: VariantProject[] = [...projects, daysAhead];
+
 /** Career log, oldest first — same entries as the About page timeline. */
 const engagements = [
   { stamp: '2020', role: 'Service Design Intern', org: 'Pensaar Design', kind: 'Internship' },

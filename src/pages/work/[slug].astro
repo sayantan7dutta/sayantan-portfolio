@@ -15,7 +15,7 @@
 import type { GetStaticPaths } from 'astro';
 import { Image } from 'astro:assets';
 import Cut from '../../layouts/Cut.astro';
-import { projects } from '../../lib/variants';
+import { siteProjects as projects } from '../../lib/variants';
 import { cutCases } from '../../lib/cut-cases';
 
 import mgBefore from '../../assets/work/miigenie/before-home.png';
@@ -44,6 +44,28 @@ import kvReview from '../../assets/work/kinvault/review.jpg';
 import kvStatus from '../../assets/work/kinvault/transfer-status.jpg';
 import kvBillPay from '../../assets/work/kinvault/bill-pay.jpg';
 import kvDashboard from '../../assets/work/kinvault/dashboard.jpg';
+import daConnectBank from '../../assets/work/days-ahead/connect-bank.png';
+import daNormalDay from '../../assets/work/days-ahead/normal-day.png';
+import daFillRules from '../../assets/work/days-ahead/fill-rules.png';
+import daFirstDay from '../../assets/work/days-ahead/first-day.png';
+import daHomeDayOne from '../../assets/work/days-ahead/home-day-one.png';
+import daHome from '../../assets/work/days-ahead/home.png';
+import daOneDay from '../../assets/work/days-ahead/one-day.png';
+import daAddDays from '../../assets/work/days-ahead/add-days.png';
+import daDayFinished from '../../assets/work/days-ahead/day-finished.png';
+import daGoodWeek from '../../assets/work/days-ahead/good-week.png';
+import daQuietWeek from '../../assets/work/days-ahead/quiet-week.png';
+import daGaps from '../../assets/work/days-ahead/gaps.png';
+import daDailyPay from '../../assets/work/days-ahead/daily-pay.png';
+import daHomeGap from '../../assets/work/days-ahead/home-gap.png';
+import daDayCostsMore from '../../assets/work/days-ahead/day-costs-more.png';
+import daRunningLow from '../../assets/work/days-ahead/running-low.png';
+import daTakeOut from '../../assets/work/days-ahead/take-out.png';
+import daGift from '../../assets/work/days-ahead/gift.png';
+import daDarkHome from '../../assets/work/days-ahead/dark-home.png';
+import daDarkAddDays from '../../assets/work/days-ahead/dark-add-days.png';
+import daDarkHomeGap from '../../assets/work/days-ahead/dark-home-gap.png';
+import daDarkMyDay from '../../assets/work/days-ahead/dark-my-day.png';
 import amFamily from '../../assets/work/amble/family.jpg';
 import amRoutines from '../../assets/work/amble/routines.jpg';
 import amFuture from '../../assets/work/amble/future.jpg';
@@ -61,12 +83,21 @@ import amLdf from '../../assets/work/amble/ldf.png';
    saw a project on the home grid should meet the same picture here. */
 import thMiigenie from '../../assets/work/miigenie/card-trio.png';
 import thKinvault from '../../assets/work/kinvault/card-trio.png';
+import thDaysAhead from '../../assets/work/days-ahead/card-trio.png';
 import thHazop from '../../assets/work/hazop/analytics-dashboard.jpg';
 import thEricsson from '../../assets/work/api-lifecycle/hero.png';
 import thAmble from '../../assets/work/amble/hero.jpg';
 
 /** Per-case image slots, keyed by the `shot` names used in cut-cases.ts. */
 const shots: Record<string, Record<string, any>> = {
+  'days-ahead': {
+    onboarding: [daConnectBank, daNormalDay, daFillRules, daFirstDay],
+    home: [daHomeDayOne, daHome, daOneDay],
+    filling: [daAddDays, daDayFinished, daGoodWeek, daQuietWeek],
+    using: [daGaps, daDailyPay, daHomeGap],
+    hard: [daDayCostsMore, daRunningLow, daTakeOut, daGift],
+    dark: [daDarkHome, daDarkAddDays, daDarkHomeGap, daDarkMyDay],
+  },
   miigenie: {
     before: mgBefore, after: mgAfter,
     /* The voice loop as it is actually used: start, speak, get it wrong. */
@@ -108,6 +139,14 @@ const shots: Record<string, Record<string, any>> = {
  * the two in step matters more than sharing the code, since the hero sits on
  * black and bleeds off the page while the home plates sit in light cards.
  */
+/**
+ * Phone rows shown whole. The older rows crop every screen to one ratio;
+ * these are full design exports whose tab bar and buttons sit at the very
+ * bottom, so each keeps its own. On small screens the row becomes a strip to
+ * swipe, because twenty-two full-width phones stacked is a very long scroll.
+ */
+const wholeRows = ['onboarding', 'home', 'filling', 'using', 'hard', 'dark'];
+
 type HeroArt = {
   device: 'phones' | 'laptop' | 'flat' | 'ops';
   img?: any;
@@ -117,6 +156,15 @@ type HeroArt = {
   alts?: string[];
 };
 const heroArt: Record<string, HeroArt> = {
+  'days-ahead': {
+    device: 'phones',
+    imgs: [daHomeGap, daHome, daDayFinished],
+    alts: [
+      'Days Ahead during a week without pay: £40 landed at 7am, 15 days ahead',
+      'The Days Ahead home screen: 16 days ahead, shown on a February calendar',
+      'Thursday is paid for, with the day’s tile in front of a yellow sun',
+    ],
+  },
   miigenie: {
     device: 'phones',
     imgs: [mgOnboarding, mgAfter, mgCarer],
@@ -177,6 +225,7 @@ const thumbs: Record<string, { img?: any; alt?: string; fit?: boolean }> = {
      show as a band. */
   miigenie: { img: thMiigenie, alt: 'Three miiGenie screens: onboarding, the home screen, and the carer view', fit: true },
   kinvault: { img: thKinvault, alt: 'Three KinVault screens: transfer review, a shared vault, and the dashboard', fit: true },
+  'days-ahead': { img: thDaysAhead, alt: 'Three Days Ahead screens: home during a week without pay, home at 16 days ahead, and a day just paid for', fit: true },
   hazop: { img: thHazop, alt: 'The HAZOP Edge analytics dashboard' },
   'api-lifecycle': { img: thEricsson, alt: 'The Ericsson API Console' },
   amble: { img: thAmble, alt: 'Amble, a plant system growing through a 2065 home' },
@@ -327,6 +376,9 @@ const midColsFor = (n: number) => (n % 2 === 1 && n <= 5 ? 1 : 2);
         <div class="cs-body">
           {sec.body.map((p) => <p class="case-p">{p}</p>)}
           {sec.pull && <p class="case-pull">{sec.pull}</p>}
+          {sec.sources && (
+            <p class="case-src">{sec.sources.length > 1 ? 'Sources: ' : 'Source: '}{sec.sources.map((s, i) => <>{i > 0 && ' and '}<a href={s.href} target="_blank" rel="noopener">{s.label}</a>{s.note && `, ${s.note}`}</>)}</p>
+          )}
         </div>
       </div>
 
@@ -411,6 +463,19 @@ const midColsFor = (n: number) => (n % 2 === 1 && n <= 5 ? 1 : 2);
         </div>
       )}
 
+      {/* The label under each tile carries the meaning, so the colour never
+          has to. */}
+      {sec.tiles && (
+        <ul class="tiles" role="list" data-reveal>
+          {sec.tiles.map((t) => (
+            <li>
+              <span class={`tile tile-${t.look}`}><span>{t.day}</span><b>{t.n}</b></span>
+              <span class="tile-l">{t.label}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+
       {sec.rail && (
         <ol class="rail" data-reveal>
           {sec.rail.map((n, i) => (
@@ -456,6 +521,17 @@ const midColsFor = (n: number) => (n % 2 === 1 && n <= 5 ? 1 : 2);
               <div class="plate" style={`--ar:${t.width} / ${t.height}`}>
                 <Image src={t} alt={sec.alts?.[i] ?? `A screen from ${project.short}`} widths={['trio', 'pair', 'solo', 'flow'].includes(sec.shot!) ? [320, 640] : [420, 840]} sizes={sec.shot === 'web' ? '330px' : sec.shot === 'posters' ? '500px' : '260px'} loading="lazy" />
               </div>
+              {sec.caps?.[i] && <figcaption>{sec.caps[i]}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      )}
+
+      {wholeRows.includes(sec.shot ?? '') && img[sec.shot!] && (
+        <div class="phones" data-reveal style={`--n:${img[sec.shot!].length}`} tabindex="0" role="region" aria-label={`${sec.kicker} screens`}>
+          {img[sec.shot!].map((t: any, i: number) => (
+            <figure>
+              <Image src={t} alt={sec.alts?.[i] ?? `A screen from ${project.short}`} widths={[320, 640]} sizes="(max-width: 900px) 240px, 290px" loading="lazy" />
               {sec.caps?.[i] && <figcaption>{sec.caps[i]}</figcaption>}
             </figure>
           ))}
@@ -551,7 +627,7 @@ const midColsFor = (n: number) => (n % 2 === 1 && n <= 5 ? 1 : 2);
         <ul class="personas" data-reveal>
           {sec.block.items.map((pr) => (
             <li>
-              <p class="pr-top"><span class="pr-role">{pr.role}</span><span class="pr-age">{pr.age}</span></p>
+              <p class="pr-top"><span class="pr-role">{pr.role}</span>{pr.age && <span class="pr-age">{pr.age}</span>}</p>
               <h3>{pr.name}</h3>
               <p class="pr-note">{pr.note}</p>
             </li>
@@ -598,7 +674,7 @@ const midColsFor = (n: number) => (n % 2 === 1 && n <= 5 ? 1 : 2);
   <section class="band">
     <div class="case-sec" data-reveal>
       <div class="cs-head">
-        <p class="sec-k">Learnings and reflections</p>
+        <p class="sec-k">{data.reflection.kicker ?? 'Learnings and reflections'}</p>
         <h2>{data.reflection.heading}</h2>
       </div>
       <div class="cs-body">
@@ -890,6 +966,47 @@ const midColsFor = (n: number) => (n % 2 === 1 && n <= 5 ? 1 : 2);
     border-left: 2.5px solid var(--accent); max-width: 56ch;
     font-size: clamp(1.05rem, 2.3vw, 1.2rem); color: var(--ink);
   }
+
+  .case-src { margin-top: 1.2rem; font-size: .82rem; color: var(--faint); }
+  .case-src a { text-decoration: underline; text-underline-offset: 3px; }
+  .case-src a:hover { color: var(--accent); }
+
+  /* ── whole phone rows ──
+     The exports carry their own rounded corners, so the shadow follows the
+     artwork rather than a box drawn around it. */
+  .phones { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 290px)); gap: clamp(1rem, 2.6vw, 2rem); margin-top: clamp(2rem, 5vw, 3rem); }
+  .phones img { display: block; width: 100%; height: auto; filter: drop-shadow(0 16px 20px rgba(10, 31, 68, .16)); }
+  .phones figcaption { margin-top: 1rem; font-size: .82rem; color: var(--faint); max-width: 34ch; }
+  @media (max-width: 900px) {
+    .phones {
+      display: flex; overflow-x: auto; scroll-snap-type: x proximity;
+      margin-inline: calc(-1 * var(--pad)); padding: 0 var(--pad) 1.4rem; scroll-padding-inline: var(--pad);
+    }
+    .phones figure { flex: 0 0 min(240px, 66vw); scroll-snap-align: start; }
+  }
+
+  /* ── the day tile ── colours are the app's own, not the site's. */
+  .tiles {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 150px)); justify-content: space-between;
+    gap: clamp(.8rem, 2.6vw, 2rem); margin-top: clamp(2rem, 5vw, 3rem);
+    padding: clamp(1.3rem, 3.4vw, 2.5rem); background: #eaf4fe; border-radius: 6px;
+  }
+  .tiles li { text-align: center; color: #0a1f44; }
+  .tile {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    aspect-ratio: 150 / 164; border-radius: 16%; border: 2px solid transparent; line-height: 1.2;
+  }
+  .tile b { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; }
+  .tile-l { display: block; margin-top: .7rem; font-size: .92rem; font-weight: 600; }
+  .tile-today { background: #0a1f44; color: #fff; }
+  .tile-paid { background: #7cc7ff; }
+  .tile-filling { background: linear-gradient(to top, #c9e7ff 60%, #fff 60%); border-color: #8fa6c0; }
+  .tile-empty { background: #fff; border-color: #8fa6c0; }
+  .tile-used {
+    color: #fff;
+    background: #5b6b86 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 164' stroke='%23a9b8cf' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M24 38l6-14M54 16l6-14M78 38l6-14M108 16l6-14M124 38l6-14M10 146l6-14M36 162l6-14M66 146l6-14M94 162l6-14M126 146l6-14'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  }
+  @media (max-width: 620px) { .tiles { grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); } }
 
   /* plates */
   .plate { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #fff; box-shadow: 0 24px 46px -32px rgba(0,0,0,.5); transition: box-shadow var(--slow) var(--ease), transform var(--slow) var(--ease); }

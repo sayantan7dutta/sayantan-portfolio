@@ -16,12 +16,13 @@
 import Cut from '../layouts/Cut.astro';
 import CutIcon from '../components/CutIcon.astro';
 import { Image } from 'astro:assets';
-import { projects, log, contact, clients } from '../lib/variants';
+import { siteProjects, log, contact, clients } from '../lib/variants';
 import { interview } from '../lib/interview';
 
 import portrait from '../assets/sayantan-studio.jpg';
 import miigenieImg from '../assets/work/miigenie/card-trio.png';
 import kinvaultImg from '../assets/work/kinvault/card-trio.png';
+import daysAheadImg from '../assets/work/days-ahead/card-trio.png';
 import hazopImg from '../assets/work/hazop/analytics-dashboard.jpg';
 import ericssonImg from '../assets/work/api-lifecycle/hero.png';
 import ambleImg from '../assets/work/amble/hero.jpg';
@@ -41,20 +42,21 @@ const shots: Record<string, Plate> = {
      space, and both pieces of artwork are already composed as a trio. */
   miigenie:           { img: miigenieImg, device: 'trio', alt: 'Three miiGenie screens: onboarding, the home screen, and the carer view' },
   kinvault:           { img: kinvaultImg, device: 'trio', alt: 'Three KinVault screens: transfer review, a shared vault, and the dashboard' },
+  'days-ahead':       { img: daysAheadImg, device: 'trio', alt: 'Three Days Ahead screens: home during a week without pay, home at 16 days ahead, and a day just paid for' },
   hazop:              { img: hazopImg,    device: 'laptop', label: 'HAZOP Edge', alt: 'The HAZOP Edge analytics dashboard' },
   'api-lifecycle':    { img: ericssonImg, device: 'laptop', label: 'API Console', alt: 'The Ericsson API Console' },
   'sherwin-williams': { device: 'ops' },
   amble:              { img: ambleImg,    device: 'flat',   alt: 'Amble, a bioengineered plant system in a 2065 home' },
 };
 
-const work = projects.map((p, i) => ({ ...p, ...shots[p.slug], n: String(i + 1).padStart(2, '0') }));
+const work = siteProjects.map((p, i) => ({ ...p, ...shots[p.slug], n: String(i + 1).padStart(2, '0') }));
 const answered = interview.filter((qa) => qa.a.trim().length > 0);
 
 ---
 
 <Cut
   title="Sayantan Dutta, Product Designer"
-  description="Product designer for enterprise SaaS and AI. Industrial safety, API infrastructure, design operations, and a voice-first AI companion. Six products, founding designer on three."
+  description="Product designer for enterprise SaaS and AI. Industrial safety, API infrastructure, design operations, and a voice-first AI companion. Seven products, founding designer on three."
   navTone="dark"
   active="work"
   hasContact
@@ -92,10 +94,10 @@ const answered = interview.filter((qa) => qa.a.trim().length > 0);
   <section class="band" id="work">
     <div class="band-head" data-reveal>
       <p class="sec-k">The work</p>
-      <h2>Six products, reviewed in full</h2>
+      <h2>Seven products, reviewed in full</h2>
       <p class="sec-lede">
-        All six of them, with who each one was for, what my role actually
-        covered, and where it got to. Six is the whole list.
+        All seven of them, with who each one was for, what my role actually
+        covered, and where it got to. Seven is the whole list.
       </p>
     </div>
 

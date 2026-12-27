@@ -91,6 +91,14 @@ export interface CaseSection {
   pull?: string;
   /** Structured content under the prose. */
   block?: Block;
+  /** Where a figure or claim in the prose can be checked. */
+  sources?: { label: string; href: string; note?: string }[];
+  /**
+   * Days Ahead's one component, drawn live rather than shown as a picture of
+   * itself. Five looks of the same calendar tile, so the design system is
+   * evidence a reader can compare side by side.
+   */
+  tiles?: { day: string; n: string; look: 'today' | 'paid' | 'filling' | 'empty' | 'used'; label: string }[];
 }
 
 export interface CutCase {
@@ -120,7 +128,7 @@ export interface CutCase {
    * labelled on the main site and arrived here as three unlabelled
    * paragraphs, which turns three findings into one block of prose.
    */
-  reflection: { heading: string; body: (string | { h: string; p: string })[] };
+  reflection: { /** Defaults to “Learnings and reflections”. */ kicker?: string; heading: string; body: (string | { h: string; p: string })[] };
 }
 
 export const cutCases: CutCase[] = [
@@ -929,6 +937,244 @@ export const cutCases: CutCase[] = [
       heading: 'What I finished, what remained, and what I learned',
       body: [
         'Design ops problems are rarely about tools or templates. They are about trust and habit. The file architecture was broken partly because nobody had taken responsibility for it, and creating structure also meant creating ownership. That took as much facilitation as it did design.',
+      ],
+    },
+  },
+
+  {
+    slug: 'days-ahead',
+    lead: 'Days Ahead shows how long you could live if your pay stopped, then helps you make it longer. It is for people whose pay changes from week to week.',
+    glance: [
+      { k: 'Type', v: 'Self-started concept' },
+      { k: 'Role', v: 'Product designer' },
+      { k: 'Platform', v: 'iOS and Android' },
+      { k: 'Made', v: 'December 2026' },
+      { k: 'Size', v: '22 screens, 5 also in dark' },
+      { k: 'Status', v: 'Designed, not yet tested with people' },
+    ],
+    scope: [
+      'The full journey: onboarding, home, filling days, using them, and the hard moments',
+      'A small design system in light and dark, built from one tile',
+      'Every sum on screen worked out from one made-up person’s costs',
+      'A test plan, with no invented results',
+    ],
+    sections: [
+      {
+        kicker: 'The problem',
+        heading: 'A balance does not say how long you would last',
+        body: [
+          '“£664 saved” is a fact, but it does not answer the question people have when work dries up: how long have I got?',
+          'Many people have very little to fall back on. In the UK regulator’s May 2024 survey, one in ten people had no cash savings at all and another 21% had less than £1,000 to draw on. 9% of adults, 4.6 million people, could only cover their living costs for less than a week.',
+        ],
+        pull: 'Savings apps mostly show a pile of money and a target. They leave the hard sum, how many days is that, to the person who is worried.',
+        sources: [
+          { label: 'FCA press release, May 2025', href: 'https://www.fca.org.uk/news/press-releases/more-people-have-bank-accounts-one-ten-have-no-cash-savings' },
+          { label: 'FCA Financial Lives 2024, financial resilience', href: 'https://www.fca.org.uk/publication/financial-lives/fls-2024-vulnerability-financial-resilience.pdf', note: 'page 53' },
+        ],
+      },
+      {
+        kicker: 'The idea',
+        heading: 'One small rule: fill the next day',
+        body: [
+          'The app works out what one normal day costs you. Every bit you save goes into the next day that is not paid for yet. When it is full, you are one day further ahead.',
+          'I started from Monzo’s 1p challenge. It works because the rule fits in one sentence. But the classic version gets harder as it goes: December alone costs £108.50. Here every day costs the same, and £5 is never “only £5”. It is an eighth of a day.',
+        ],
+        block: {
+          kind: 'cards',
+          items: [
+            { t: '£1,200 a month', b: 'Rent, bills, food and travel for Nia, the made-up person used in this design.' },
+            { t: '£40 a day', b: '£1,200 × 12 ÷ 365 is £39.45, rounded up so she is never short.' },
+            { t: '16 days', b: '£664 saved ÷ £40, with £24 already in day 17.' },
+            { t: 'Wednesday 17 February', b: 'A date she can plan around. The home screen says it right under the 16.' },
+          ],
+        },
+      },
+      {
+        kicker: 'What already exists',
+        heading: 'Counting in days is not new. Filling them is the idea.',
+        body: [
+          'Before designing, I looked for apps that already do this. Runway, a budgeting app for iPhone, shows how many days your money will last. So I do not claim the number.',
+          'What I worked on is everything around it: a calendar that is the balance, a way to fill days that suits uneven pay, and a way to turn saved days back into a daily wage. This was a quick search, not a full market review.',
+        ],
+        sources: [
+          { label: 'Runway on the App Store', href: 'https://apps.apple.com/us/app/id6445955890' },
+        ],
+      },
+      {
+        kicker: 'Who it is for',
+        heading: 'People paid by the day, the job or the season',
+        body: [
+          'Monthly savings plans assume a monthly salary. These three people do not have one. They are starting guesses, not interview findings, and testing should change them.',
+        ],
+        block: {
+          kind: 'personas',
+          items: [
+            { role: 'Main person', age: '', name: 'Nia, supply teacher', note: 'Paid for the days she works. Little or no pay in school holidays, and she knows the dates months ahead.' },
+            { role: 'Also', age: '', name: 'A courier paid by the job', note: 'Good weeks and bad weeks with no warning. Needs saving to stop by itself when pay drops.' },
+            { role: 'Also', age: '', name: 'A freelancer paid late', note: 'The money is coming, but not yet. Needs to know if they can wait, and for how long.' },
+          ],
+        },
+      },
+      {
+        kicker: 'The journey',
+        heading: 'Six moments, and what the design does about each',
+        body: [],
+        block: {
+          kind: 'journey',
+          cols: ['Moment', 'What hurts', 'What the design does'],
+          rows: [
+            ['Starting', '“I only have £10” feels pointless.', '£10 is shown as a quarter of Saturday. The first screen is never a zero.'],
+            ['Good week', 'Extra money disappears without a trace.', '10% moves by itself, only when pay beats the usual week. You see it first and can say no.'],
+            ['Quiet week', 'Fixed saving takes money you need.', 'The app takes nothing, says so, and your days do not move.'],
+            ['Time off', 'You cannot tell if you can afford it.', 'Mark the dates and see how many days are left after.'],
+            ['No pay', 'A lump of savings gets spent too fast.', '£40 arrives at 7am each morning, like a wage.'],
+            ['Bad month', 'A falling number feels like blame.', 'No red. Filling pauses, and help comes before anything else.'],
+          ],
+        },
+      },
+      {
+        kicker: 'Onboarding',
+        heading: 'Show the sum before asking for money',
+        body: [
+          'If people do not believe the £40, nothing after it works. So setup shows every bill it counted and the full sum, and lets people change it. Only then does it ask how to save.',
+        ],
+        shot: 'onboarding',
+        caps: [
+          'What the app can and cannot do, before the bank asks for a yes',
+          'The whole sum on one screen, open to change',
+          'Made for uneven pay: more in good weeks, nothing in quiet ones',
+          'A small amount is a visible piece of a real day',
+        ],
+        alts: [
+          'Connect your bank. Two lists: what the app can see, which is pay coming in, regular bills and everyday spending, and what it cannot do, which is move money without agreement or see the bank password.',
+          'Your normal day. A blue tile reads one day, £40, above the monthly costs behind it, from rent at £620 to phone and internet at £45, totalling £1,200, with two buttons: that looks right, and change something.',
+          'How should your days fill up? 10% of good weeks and spare change are switched on, a set weekly amount is off, and a panel estimates about three days a month.',
+          'Start with a piece of Saturday. A calendar tile for Saturday 5 is a quarter full, with £10 chosen from £5, £10, £20 or all of it, £40.',
+        ],
+      },
+      {
+        kicker: 'Home',
+        heading: 'The calendar is the balance',
+        body: [
+          'Everyone can already read a calendar, so there is no new chart to learn. Blue days are paid for. The next one fills from the bottom. The button always offers the smallest step that finishes something.',
+          'Each day can be opened to see where its £40 came from, so saving leaves a story and not only a total.',
+        ],
+        shot: 'home',
+        caps: [
+          'Day one starts with what you have',
+          'The number, the date it means, and the next small step',
+          'Wednesday 17 February was paid for by a good week, spare change and £5',
+        ],
+        alts: [
+          'Home on day one: “Your first day is a quarter full”, a September calendar with only Saturday 5 part filled, and a button to add to Saturday.',
+          'Home later on: “16 days ahead”, covered until Wednesday 17 February, above a February calendar with sixteen blue days, the 18th part filled, and a button reading “Finish Thursday for £16”.',
+          'One day opened: Wednesday 17 is paid for, with its £40 split into £23.50 from a good week, £11.50 of spare change and £5 added by hand.',
+        ],
+      },
+      {
+        kicker: 'Filling days',
+        heading: 'Choose a day to finish. The pounds follow.',
+        body: [
+          'The amounts are named by what they do: finish Thursday, one full day, a whole week. The sun appears on one screen only, when a day is done.',
+        ],
+        shot: 'filling',
+        caps: [
+          'Days first, pounds second',
+          'The reward is a real date, not points or badges',
+          'What will move, before it moves',
+          'Taking nothing is a feature, so the app says it out loud',
+        ],
+        alts: [
+          'Add to your days: tiles for Wednesday, Thursday and Friday above four choices, finish Thursday for £16, one full day for £40, a whole week for £280, or another amount.',
+          'Thursday is paid for: the tile for the 18th sits in front of a yellow sun, with the line “You are 17 days ahead. Covered until Thursday 18 February.”',
+          'Good week: £560 against a usual £480. £56, which is 10%, fills 1.4 days and moves tonight at 9pm, with buttons for sounds good and not this time.',
+          'Quiet week, so we took nothing: £240 against a usual £480. Days ahead stays at 18, and the person can pay themselves £40 from their days.',
+        ],
+      },
+      {
+        kicker: 'Using days',
+        heading: 'Savings turn back into a daily wage',
+        body: [
+          'Most savings designs stop at saving. This one is built for the day you need the money. Nia marks half term, sees she will have 11 days left, and gets £40 each morning until work starts again.',
+          'Used days get rain, a nod to saving for a rainy day. The days still ahead stay blue, so the eye goes to what is left.',
+        ],
+        shot: 'using',
+        caps: [
+          'Seven days without pay, and what is left after',
+          'One payment a day, so seven days of money lasts seven days',
+          'Day 3 of 7. Still 15 days ahead.',
+        ],
+        alts: [
+          'Gaps: half term, Monday 15 to Sunday 21 February, marked with rain on the calendar. You have 18 days, this gap uses 7, and 11 are left after.',
+          '£40 every morning, like a normal pay day: first payment Monday at 7am, last on Sunday, £280 in total, with £476 left and a button to start on Monday.',
+          'Home during half term: a banner says £40 landed at 7am, and below it “15 days ahead”, covered until Thursday 4 March, with three used days shown in grey rain.',
+        ],
+      },
+      {
+        kicker: 'Hard moments',
+        heading: 'The number will go down. That has to be all right.',
+        body: [
+          'A single number is easy to read and easy to fear. These screens carry the most risk, so each one says what changed, what did not, and what can be done now.',
+        ],
+        shot: 'hard',
+        caps: [
+          'Rent went up, so the days drop. The money did not.',
+          'No red, no blame, and help comes first',
+          'Shows the effect once, then gets out of the way',
+          'Mum can give, but never sees the days or the costs',
+        ],
+        alts: [
+          'Your rent went up, so a day costs more: £40 becomes £43, days ahead goes from 16 to 15, and the money line reads “Still £664”.',
+          'Two days ahead. A pale yellow panel says “This is what your days were for” and that filling is paused, above three kinds of help: move a bill, free money help, make a day cost less.',
+          'Take money out: £100 chosen, days ahead goes from 16 to 14, £564 is left, and a note says there is no fee and no one will ask why.',
+          'Mum gave you half of Saturday: a tile half full, her message, £20 sent, and a note that she cannot see your days or what a day costs you.',
+        ],
+      },
+      {
+        kicker: 'The design system',
+        heading: 'A small system built from one tile',
+        body: [
+          'One tile is one normal day. It has five looks, and it runs through the whole app. Around it sit two typefaces, one main button for each screen and four tabs. The text colours were measured, and every pair checked passes 4.5:1 in light and dark.',
+        ],
+        tiles: [
+          { day: 'Mon', n: '1', look: 'today', label: 'Today' },
+          { day: 'Wed', n: '17', look: 'paid', label: 'Paid for' },
+          { day: 'Thu', n: '18', look: 'filling', label: 'Filling, 60%' },
+          { day: 'Fri', n: '19', look: 'empty', label: 'Not yet' },
+          { day: 'Mon', n: '15', look: 'used', label: 'Used' },
+        ],
+        shot: 'dark',
+        caps: ['Home', 'Add to your days', 'During a gap', 'My day'],
+        alts: [
+          'The home screen in dark mode: “16 days ahead” in white on near-black navy, with paid days still in the same sky blue.',
+          'Add to your days in dark mode, with finish Thursday selected and outlined in white.',
+          'Home during half term in dark mode, with used days in grey rain and the days ahead in sky blue.',
+          'My day in dark mode: £40 a day, a control that tries £38 instead, and the four monthly costs that make up the figure.',
+        ],
+      },
+      {
+        kicker: 'Where it stands',
+        heading: 'Designed, not yet proven',
+        body: [
+          'This is a concept. Nobody outside the project has used it, so I am not claiming that it works. The next step is five short sessions with people whose pay changes from week to week.',
+        ],
+        block: {
+          kind: 'cards',
+          items: [
+            { t: 'Do people get it?', b: 'Show the home screen for five seconds. Ask what 16 means. If fewer than four in five say how long they are covered, the words change.' },
+            { t: 'Does a low number scare?', b: 'Show “2 days ahead” and ask what they would do next. Closing the app is a fail.' },
+            { t: 'Would they trust it with pay?', b: 'Ask them to turn on “10% of good weeks” and say in their own words what it will do.' },
+          ],
+        },
+      },
+    ],
+    reflection: {
+      kicker: 'Open questions',
+      heading: 'What I would fix or find out next',
+      body: [
+        '£40 a day is an average, but rent leaves in one go. Sixteen days is less true if £620 is due on day ten.',
+        'The next version should mark big bills on the calendar and count them on the day they leave. That is the biggest hole in the idea, and it needs real bill data to solve.',
+        'A real version would also need a licensed UK partner to hold the money and to make the payments. Those rules could change parts of onboarding and the morning payment.',
       ],
     },
   },
